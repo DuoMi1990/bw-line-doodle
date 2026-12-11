@@ -1,0 +1,7 @@
+interface:
+  display_name: "黑白线稿"
+  short_description: "照片转黑白简笔线稿，主体与原照片高度可辨"
+  default_prompt: "使用 $bw-line-doodle 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true
