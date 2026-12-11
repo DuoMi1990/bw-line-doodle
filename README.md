@@ -125,6 +125,22 @@ git clone https://github.com/DuoMi1990/bw-line-doodle.git <你的技能根目录
 - 「主体别走形，要能看出是这张照片」
 - 点名：`$bw-line-doodle`
 
+### 照片为什么会被改
+
+照片贴进角落有两条路，差别很大：
+
+- **合成型（推荐）**：模型只画线稿区，角落留空；随后用 `scripts/compose_inset.py` 把原图贴进去。照片只做等比裁切与圆角遮罩，不改色、不加滤镜、不重绘。
+- **生成型**：照片和参考图一起交给模型。省一步，但平台可能把照片也重绘——姿势变了、构图变了，就不再是原来那张。
+
+```bash
+python3 scripts/compose_inset.py --line 线稿.png --photo 原图.jpg --out 成品.png \
+  --corner lb --width-pct 26 --clear --clear-pct 44
+```
+
+### 换一个平台效果变差
+
+技能是一套规则，能不能起作用取决于平台有没有真的读它。平台自带「照片转线稿」时，输出会退化成头发一缕缕、眼珠卡通化的通用线描。判定办法：照片被改了姿势，就说明没生效。兜底用法见 `SKILL.md` 第十节，或直接用 `references/prompt-template.md` 第八节的单条可粘贴提示词。
+
 ### 执行流程
 
 1. **读图立锚**：确认主体是什么、有几个、各自在画面什么位置。
@@ -153,9 +169,11 @@ bw-line-doodle/
 ├── agents/
 │   ├── doubao.yaml                 # 面板元数据（中文名、副标题、默认提示词）
 │   └── openai.yaml
+├── scripts/
+│   └── compose_inset.py            # 把原始照片原样贴进角落（合成型必用）
 ├── references/
-│   ├── prompt-template.md          # 七段式提示词模板、三组示例、负面词库
-│   └── visual-spec.md              # 六维数值、画幅表、造型与排线细则、背景图标库
+│   ├── prompt-template.md          # 七段式模板、三档、单条可粘贴提示词、负面词库
+│   └── visual-spec.md              # 六维数值、画幅表、笔画预算、背景图标库
 └── assets/
     ├── ref-line-01-cats.png        # 参考图 1：深色毛发排线
     ├── ref-line-02-park.png        # 参考图 2：多人物与城市背景图标化
